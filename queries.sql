@@ -9,7 +9,7 @@ from customers;
 select 
 CONCAT (employees.first_name,' ',last_name) as seller,
 count (sales.sales_id) as operations,
-SUM(sales.quantity * products.price) as income
+TRUNC (SUM(sales.quantity * products.price)) as income
 from employees
 Inner join sales on employees.employee_id=sales.sales_person_id 
 inner join products on sales.product_id=products.product_id 
@@ -22,7 +22,7 @@ limit 10;
 -- Ordena los resultados de menor a mayor ingreso promedio.
 select 
 CONCAT (employees.first_name,' ',last_name) as seller,
-AVG(sales.quantity * products.price) as average_income
+TRUNC (AVG(sales.quantity * products.price)) as average_income
 From employees
 Inner join sales on employees.employee_id=sales.sales_person_id 
 inner join products on sales.product_id=products.product_id 
